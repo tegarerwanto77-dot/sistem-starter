@@ -1,0 +1,853 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistem Starter</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    
+    * {
+      font-family: 'Poppins', sans-serif;
+    }
+    
+    .motor-rotate {
+      animation: motorRotate 1.5s linear infinite;
+      transform-origin: center;
+    }
+    
+    @keyframes motorRotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    
+    .pinion-engage {
+      animation: pinionMove 2s ease-in-out infinite;
+    }
+    
+    @keyframes pinionMove {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(15px); }
+    }
+    
+    .electrical-pulse {
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+    
+    @keyframes pulse {
+      0%, 100% { opacity: 0.5; }
+      50% { opacity: 1; }
+    }
+    
+    .solenoid-click {
+      animation: solenoidPulse 1s ease-in-out infinite;
+    }
+    
+    @keyframes solenoidPulse {
+      0%, 100% { fill: #3b82f6; }
+      50% { fill: #ef4444; }
+    }
+    
+    .spark-emit {
+      animation: sparkShoot 0.8s ease-out infinite;
+    }
+    
+    @keyframes sparkShoot {
+      0% { opacity: 1; transform: translateY(0); }
+      100% { opacity: 0; transform: translateY(-20px); }
+    }
+    
+    .component-card {
+      transition: all 0.3s ease;
+    }
+    
+    .component-card:hover {
+      transform: translateY(-5px);
+    }
+    
+    .quiz-option {
+      transition: all 0.2s ease;
+    }
+    
+    .quiz-option:hover {
+      transform: scale(1.02);
+    }
+    
+    .section-fade {
+      animation: fadeIn 0.5s ease-out;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .current-flow {
+      animation: currentAnimation 2s linear infinite;
+      stroke-dasharray: 100;
+    }
+    
+    @keyframes currentAnimation {
+      0% { stroke-dashoffset: 100; }
+      100% { stroke-dashoffset: 0; }
+    }
+    
+    .gear-mesh {
+      animation: gearRotate 1s linear infinite;
+      transform-origin: center;
+    }
+    
+    @keyframes gearRotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(-30deg); }
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full bg-gradient-to-br from-slate-900 via-purple-900 to-slate-800 text-white overflow-auto">
+  <div class="w-full min-h-full"><!-- Header -->
+   <header class="bg-gradient-to-r from-purple-600 to-pink-500 py-8 px-4 text-center relative overflow-hidden">
+    <div class="absolute inset-0 opacity-20">
+     <svg class="w-full h-full"><pattern id="grid" width="40" height="40" patternunits="userSpaceOnUse">
+       <path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" stroke-width="0.5" />
+      </pattern> <rect width="100%" height="100%" fill="url(#grid)" />
+     </svg>
+    </div>
+    <div class="relative z-10">
+     <h1 id="main-title" class="text-3xl md:text-5xl font-extrabold mb-2 drop-shadow-lg">🚀 Sistem Starter</h1>
+     <p id="subtitle" class="text-lg md:text-xl font-medium opacity-90">Pada Kendaraan</p>
+     <div class="flex justify-center gap-2 mt-4"><span class="px-3 py-1 bg-white/20 rounded-full text-sm">Otomotif</span> <span class="px-3 py-1 bg-white/20 rounded-full text-sm">Edukasi</span> <span class="px-3 py-1 bg-white/20 rounded-full text-sm">Interaktif</span>
+     </div>
+    </div>
+   </header><!-- Navigation -->
+   <nav class="sticky top-0 z-50 bg-slate-800/95 backdrop-blur-sm border-b border-slate-700 px-4 py-3">
+    <div class="max-w-6xl mx-auto flex flex-wrap justify-center gap-2 md:gap-4"><a href="#animasi" class="px-4 py-2 bg-purple-600 hover:bg-purple-500 rounded-lg text-sm font-medium transition-colors">🎬 Animasi</a> <a href="#komponen" class="px-4 py-2 bg-slate-700 hover:bg-slate-600 rounded-lg text-sm font-medium transition-colors">🔧 Komponen</a> <a href="#sistem" class="px-4 py-2 bg-slate-700 hover:bg-slate-600 rounded-lg text-sm font-medium transition-colors">⚙️ Sistem</a> <a href="#rangkaian" class="px-4 py-2 bg-slate-700 hover:bg-slate-600 rounded-lg text-sm font-medium transition-colors">🔌 Rangkaian</a> <a href="#video" class="px-4 py-2 bg-slate-700 hover:bg-slate-600 rounded-lg text-sm font-medium transition-colors">📺 Video</a> <a href="#quiz" class="px-4 py-2 bg-slate-700 hover:bg-slate-600 rounded-lg text-sm font-medium transition-colors">📝 Quiz</a>
+    </div>
+   </nav>
+   <main class="max-w-6xl mx-auto px-4 py-8 space-y-12"><!-- Animated Diagram Section -->
+    <section id="animasi" class="section-fade">
+     <h2 class="text-2xl md:text-3xl font-bold mb-6 flex items-center gap-3"><span class="w-10 h-10 bg-pink-500 rounded-lg flex items-center justify-center">🎬</span> Animasi Sistem Starter</h2>
+     <div class="bg-slate-800/50 rounded-2xl p-6 border border-slate-700">
+      <svg viewbox="0 0 900 550" class="w-full h-auto"><!-- Background --> <rect width="900" height="550" fill="#1e293b" rx="10" /> <!-- Battery --> <g id="battery">
+        <rect x="30" y="80" width="80" height="120" fill="#374151" stroke="#fbbf24" stroke-width="3" rx="5" />
+        <rect x="55" y="65" width="30" height="20" fill="#fbbf24" rx="2" />
+        <text x="70" y="135" text-anchor="middle" fill="#fbbf24" font-weight="bold" font-size="12">
+         12V
+        </text>
+        <text x="70" y="152" text-anchor="middle" fill="#fbbf24" font-size="9">
+         BATERAI
+        </text>
+        <text x="45" y="100" fill="#ef4444" font-weight="bold" font-size="14">
+         +
+        </text>
+        <text x="85" y="100" fill="#3b82f6" font-weight="bold" font-size="14">
+         -
+        </text>
+       </g> <!-- Ignition Switch --> <g id="ignition-switch">
+        <circle cx="180" cy="140" r="25" fill="#374151" stroke="#8b5cf6" stroke-width="2" />
+        <line x1="180" y1="120" x2="180" y2="140" stroke="#8b5cf6" stroke-width="2.5" />
+        <circle cx="180" cy="140" r="6" fill="#8b5cf6" />
+        <text x="180" y="180" text-anchor="middle" fill="#8b5cf6" font-size="9" font-weight="bold">
+         KUNCI
+        </text>
+        <text x="180" y="193" text-anchor="middle" fill="#8b5cf6" font-size="8">
+         KONTAK
+        </text>
+       </g> <!-- Solenoid Switch --> <g id="solenoid">
+        <g class="electrical-pulse">
+         <rect x="320" y="100" width="70" height="80" fill="#374151" stroke="#ef4444" stroke-width="2" rx="5" />
+         <circle cx="340" cy="130" r="10" fill="#1f2937" stroke="#ef4444" stroke-width="1" />
+         <circle cx="360" cy="130" r="10" fill="#1f2937" stroke="#ef4444" stroke-width="1" />
+         <line x1="340" y1="140" x2="340" y2="160" stroke="#ef4444" stroke-width="2" />
+         <line x1="360" y1="140" x2="360" y2="160" stroke="#ef4444" stroke-width="2" />
+        </g>
+        <text x="355" y="210" text-anchor="middle" fill="#ef4444" font-size="9" font-weight="bold">
+         SOLENOID
+        </text>
+        <text x="355" y="222" text-anchor="middle" fill="#ef4444" font-size="8">
+         SWITCH
+        </text>
+       </g> <!-- Starter Motor --> <g id="starter-motor">
+        <rect x="600" y="100" width="100" height="100" fill="#374151" stroke="#10b981" stroke-width="3" rx="8" />
+        <g class="motor-rotate">
+         <circle cx="650" cy="150" r="30" fill="none" stroke="#10b981" stroke-width="2" />
+         <line x1="650" y1="120" x2="650" y2="85" stroke="#10b981" stroke-width="2.5" />
+         <line x1="680" y1="150" x2="715" y2="150" stroke="#10b981" stroke-width="2.5" />
+         <line x1="650" y1="180" x2="650" y2="215" stroke="#10b981" stroke-width="2.5" />
+         <line x1="620" y1="150" x2="585" y2="150" stroke="#10b981" stroke-width="2.5" />
+        </g>
+        <circle cx="650" cy="150" r="6" fill="#10b981" />
+        <text x="650" y="250" text-anchor="middle" fill="#10b981" font-size="10" font-weight="bold">
+         MOTOR
+        </text>
+        <text x="650" y="263" text-anchor="middle" fill="#10b981" font-size="8">
+         STARTER
+        </text>
+       </g> <!-- Pinion Gear --> <g id="pinion-gear">
+        <g class="pinion-engage">
+         <circle cx="750" cy="150" r="18" fill="#374151" stroke="#06b6d4" stroke-width="2" />
+         <line x1="743" y1="143" x2="750" y2="130" stroke="#06b6d4" stroke-width="1.5" />
+         <line x1="750" y1="143" x2="750" y2="128" stroke="#06b6d4" stroke-width="1.5" />
+         <line x1="757" y1="143" x2="750" y2="130" stroke="#06b6d4" stroke-width="1.5" />
+         <line x1="750" y1="157" x2="750" y2="172" stroke="#06b6d4" stroke-width="1.5" />
+        </g>
+        <text x="750" y="200" text-anchor="middle" fill="#06b6d4" font-size="9" font-weight="bold">
+         PINION
+        </text>
+        <text x="750" y="212" text-anchor="middle" fill="#06b6d4" font-size="8">
+         GEAR
+        </text>
+       </g> <!-- Flywheel --> <g id="flywheel">
+        <circle cx="820" cy="150" r="45" fill="none" stroke="#f97316" stroke-width="2" />
+        <g class="gear-mesh">
+         <line x1="820" y1="105" x2="820" y2="95" stroke="#f97316" stroke-width="1.5" />
+         <line x1="843" y1="115" x2="850" y2="108" stroke="#f97316" stroke-width="1.5" />
+         <line x1="854" y1="150" x2="864" y2="150" stroke="#f97316" stroke-width="1.5" />
+         <line x1="843" y1="185" x2="850" y2="192" stroke="#f97316" stroke-width="1.5" />
+         <line x1="820" y1="195" x2="820" y2="205" stroke="#f97316" stroke-width="1.5" />
+         <line x1="797" y1="185" x2="790" y2="192" stroke="#f97316" stroke-width="1.5" />
+         <line x1="786" y1="150" x2="776" y2="150" stroke="#f97316" stroke-width="1.5" />
+         <line x1="797" y1="115" x2="790" y2="108" stroke="#f97316" stroke-width="1.5" />
+        </g>
+        <text x="820" y="250" text-anchor="middle" fill="#f97316" font-size="10" font-weight="bold">
+         FLYWHEEL
+        </text>
+        <text x="820" y="263" text-anchor="middle" fill="#f97316" font-size="8">
+         RING GEAR
+        </text>
+       </g> <!-- Engine Block --> <g id="engine">
+        <rect x="750" y="320" width="150" height="120" fill="#374151" stroke="#ec4899" stroke-width="3" rx="8" />
+        <text x="825" y="380" text-anchor="middle" fill="#ec4899" font-weight="bold" font-size="14">
+         MESIN
+        </text>
+        <path d="M770 350 L780 340 L790 350" fill="#ec4899" />
+        <path d="M810 350 L820 340 L830 350" fill="#ec4899" />
+       </g> <!-- Current Flow Lines --> <g id="current-lines" stroke-width="2" fill="none"><!-- Positive wire from battery to ignition -->
+        <path d="M110 120 L150 120" stroke="#ef4444" stroke-width="3" /> <!-- From ignition to solenoid -->
+        <path d="M205 140 L320 140" stroke="#ef4444" stroke-width="3" class="current-flow" /> <!-- From solenoid to starter motor -->
+        <path d="M390 140 L600 140" stroke="#ef4444" stroke-width="3" class="current-flow" /> <!-- Ground return lines -->
+        <path d="M30 200 L30 280 L650 280 L650 200" stroke="#3b82f6" stroke-width="3" />
+        <path d="M820 440 L820 480 L30 480 L30 280" stroke="#3b82f6" stroke-width="3" />
+       </g> <!-- Mechanical Connection --> <g id="mechanical-link" stroke="#06b6d4" stroke-width="3" fill="none">
+        <line x1="768" y1="150" x2="785" y2="150" stroke-dasharray="5,5" />
+        <text x="775" y="140" fill="#06b6d4" font-size="8">
+         Mesh
+        </text>
+       </g> <!-- Rotation Arrow --> <g id="rotation-arrow" fill="none" stroke="#10b981" stroke-width="2">
+        <path d="M 730 80 Q 750 70 770 80" fill="none" marker-end="url(#arrowhead)" />
+       </g> <!-- Status Indicators --> <g id="indicators">
+        <circle cx="50" cy="420" r="12" fill="#3b82f6" />
+        <text x="75" y="425" fill="#3b82f6" font-size="10" font-weight="bold">
+         Kabel Negatif (-)
+        </text>
+        <circle cx="50" cy="450" r="12" fill="#ef4444" />
+        <text x="75" y="455" fill="#ef4444" font-size="10" font-weight="bold">
+         Kabel Positif (+)
+        </text>
+        <circle cx="50" cy="480" r="12" fill="#06b6d4" />
+        <text x="75" y="485" fill="#06b6d4" font-size="10" font-weight="bold">
+         Koneksi Mekanis
+        </text>
+       </g> <!-- Arrow Markers --> <defs>
+        <marker id="arrowhead" markerwidth="10" markerheight="10" refx="9" refy="3" orient="auto">
+         <polygon points="0 0, 10 3, 0 6" fill="#10b981" />
+        </marker>
+       </defs> <!-- Phase Labels --> <g fill="#fbbf24" font-size="11" font-weight="bold">
+        <text x="450" y="30" text-anchor="middle" fill="#fbbf24">
+         ALUR KERJA SISTEM STARTER
+        </text>
+        <text x="450" y="520" text-anchor="middle" fill="#94a3b8" font-size="9">
+         1. Putar Kunci → 2. Arus ke Solenoid → 3. Solenoid Aktif → 4. Pinion Engage → 5. Mesin Berputar
+        </text>
+       </g>
+      </svg>
+      <div class="mt-6 p-4 bg-purple-900/30 rounded-xl border border-purple-700">
+       <h3 class="font-bold text-pink-400 mb-2">💡 Cara Kerja Animasi:</h3>
+       <ul class="text-sm text-slate-300 space-y-1">
+        <li>• <span class="text-red-400">Garis merah</span> = Aliran arus positif dari baterai</li>
+        <li>• <span class="text-blue-400">Garis biru</span> = Jalur ground/massa</li>
+        <li>• <span class="text-orange-400">Roda gigi</span> = Putaran mesin</li>
+        <li>• <span class="text-cyan-400">Pinion gear</span> = Bergerak maju untuk meshing dengan ring gear</li>
+        <li>• <span class="text-green-400">Motor starter</span> = Berputar kuat untuk memutar mesin</li>
+       </ul>
+      </div>
+     </div>
+    </section><!-- Components Section -->
+    <section id="komponen" class="section-fade">
+     <h2 class="text-2xl md:text-3xl font-bold mb-6 flex items-center gap-3"><span class="w-10 h-10 bg-pink-500 rounded-lg flex items-center justify-center">🔧</span> Komponen-Komponen Sistem Starter</h2>
+     <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"><!-- Battery -->
+      <div class="component-card bg-gradient-to-br from-slate-800 to-slate-700 rounded-2xl p-6 border border-slate-600 hover:border-yellow-500">
+       <div class="w-16 h-16 bg-yellow-600 rounded-xl flex items-center justify-center mb-4">
+        <svg viewbox="0 0 64 64" class="w-10 h-10"><rect x="14" y="12" width="36" height="40" fill="none" stroke="white" stroke-width="2" rx="3" /> <rect x="22" y="8" width="20" height="6" fill="white" rx="1" /> <line x1="18" y1="28" x2="46" y2="28" stroke="white" stroke-width="1.5" /> <text x="30" y="48" text-anchor="middle" fill="white" font-weight="bold" font-size="8">
+          12V
+         </text>
+        </svg>
+       </div>
+       <h3 class="text-xl font-bold text-yellow-400 mb-2">1. Baterai (Battery)</h3>
+       <p class="text-slate-300 text-sm leading-relaxed">Sumber energi listrik yang menyuplai arus besar (100-200 ampere) ke sistem starter. Baterai 12V atau 24V tergantung jenis kendaraan. Harus dalam kondisi baik untuk starter berfungsi optimal.</p>
+       <div class="mt-4 flex flex-wrap gap-2"><span class="px-2 py-1 bg-yellow-900/50 text-yellow-300 text-xs rounded">12V</span> <span class="px-2 py-1 bg-yellow-900/50 text-yellow-300 text-xs rounded">100-200A</span> <span class="px-2 py-1 bg-yellow-900/50 text-yellow-300 text-xs rounded">Lead-Acid</span>
+       </div>
+      </div><!-- Ignition Switch -->
+      <div class="component-card bg-gradient-to-br from-slate-800 to-slate-700 rounded-2xl p-6 border border-slate-600 hover:border-purple-500">
+       <div class="w-16 h-16 bg-purple-600 rounded-xl flex items-center justify-center mb-4">
+        <svg viewbox="0 0 64 64" class="w-10 h-10"><circle cx="32" cy="32" r="18" fill="none" stroke="white" stroke-width="2" /> <line x1="32" y1="14" x2="32" y2="24" stroke="white" stroke-width="2" /> <circle cx="32" cy="32" r="4" fill="white" /> <path d="M32 28 L28 20 L36 20 Z" fill="white" />
+        </svg>
+       </div>
+       <h3 class="text-xl font-bold text-purple-400 mb-2">2. Kunci Kontak (Ignition Switch)</h3>
+       <p class="text-slate-300 text-sm leading-relaxed">Saklar yang dioperasikan oleh pengemudi untuk menghubungkan arus dari baterai ke sistem starter. Memiliki beberapa posisi: OFF, ACC, ON, dan START.</p>
+       <div class="mt-4 flex flex-wrap gap-2"><span class="px-2 py-1 bg-purple-900/50 text-purple-300 text-xs rounded">OFF</span> <span class="px-2 py-1 bg-purple-900/50 text-purple-300 text-xs rounded">ACC</span> <span class="px-2 py-1 bg-purple-900/50 text-purple-300 text-xs rounded">ON</span> <span class="px-2 py-1 bg-purple-900/50 text-purple-300 text-xs rounded">START</span>
+       </div>
+      </div><!-- Solenoid Switch -->
+      <div class="component-card bg-gradient-to-br from-slate-800 to-slate-700 rounded-2xl p-6 border border-slate-600 hover:border-red-500">
+       <div class="w-16 h-16 bg-red-600 rounded-xl flex items-center justify-center mb-4">
+        <svg viewbox="0 0 64 64" class="w-10 h-10"><rect x="16" y="20" width="32" height="24" fill="none" stroke="white" stroke-width="2" rx="3" /> <circle cx="22" cy="28" r="3" fill="white" /> <circle cx="42" cy="28" r="3" fill="white" /> <line x1="22" y1="31" x2="22" y2="38" stroke="white" stroke-width="1.5" /> <line x1="42" y1="31" x2="42" y2="38" stroke="white" stroke-width="1.5" /> <rect x="26" y="22" width="12" height="5" fill="none" stroke="white" stroke-width="1" />
+        </svg>
+       </div>
+       <h3 class="text-xl font-bold text-red-400 mb-2">3. Solenoid Switch</h3>
+       <p class="text-slate-300 text-sm leading-relaxed">Saklar elektromagnet yang mengontrol aliran arus besar ke motor starter. Saat diaktifkan, solenoid menutup kontaknya dan mendorong plunger untuk mengeluarkan pinion gear.</p>
+       <div class="mt-4 flex flex-wrap gap-2"><span class="px-2 py-1 bg-red-900/50 text-red-300 text-xs rounded">Coil</span> <span class="px-2 py-1 bg-red-900/50 text-red-300 text-xs rounded">Plunger</span> <span class="px-2 py-1 bg-red-900/50 text-red-300 text-xs rounded">Contact</span>
+       </div>
+      </div><!-- Starter Motor -->
+      <div class="component-card bg-gradient-to-br from-slate-800 to-slate-700 rounded-2xl p-6 border border-slate-600 hover:border-green-500">
+       <div class="w-16 h-16 bg-green-600 rounded-xl flex items-center justify-center mb-4">
+        <svg viewbox="0 0 64 64" class="w-10 h-10"><circle cx="32" cy="32" r="16" fill="none" stroke="white" stroke-width="2" /> <circle cx="32" cy="32" r="8" fill="none" stroke="white" stroke-width="1.5" /> <line x1="32" y1="24" x2="32" y2="12" stroke="white" stroke-width="2" /> <line x1="40" y1="32" x2="52" y2="32" stroke="white" stroke-width="2" />
+        </svg>
+       </div>
+       <h3 class="text-xl font-bold text-green-400 mb-2">4. Motor Starter</h3>
+       <p class="text-slate-300 text-sm leading-relaxed">Motor listrik DC bertenaga tinggi (2-3 kW) yang mengkonversi energi listrik menjadi energi mekanik rotasi. Armaturnya berputar cepat untuk memutar mesin melalui pinion gear.</p>
+       <div class="mt-4 flex flex-wrap gap-2"><span class="px-2 py-1 bg-green-900/50 text-green-300 text-xs rounded">DC Motor</span> <span class="px-2 py-1 bg-green-900/50 text-green-300 text-xs rounded">2-3 kW</span> <span class="px-2 py-1 bg-green-900/50 text-green-300 text-xs rounded">High RPM</span>
+       </div>
+      </div><!-- Pinion Gear -->
+      <div class="component-card bg-gradient-to-br from-slate-800 to-slate-700 rounded-2xl p-6 border border-slate-600 hover:border-cyan-500">
+       <div class="w-16 h-16 bg-cyan-600 rounded-xl flex items-center justify-center mb-4">
+        <svg viewbox="0 0 64 64" class="w-10 h-10"><circle cx="32" cy="32" r="14" fill="none" stroke="white" stroke-width="2" /> <line x1="32" y1="18" x2="32" y2="8" stroke="white" stroke-width="1.5" /> <line x1="46" y1="32" x2="56" y2="32" stroke="white" stroke-width="1.5" /> <line x1="32" y1="46" x2="32" y2="56" stroke="white" stroke-width="1.5" /> <line x1="18" y1="32" x2="8" y2="32" stroke="white" stroke-width="1.5" />
+        </svg>
+       </div>
+       <h3 class="text-xl font-bold text-cyan-400 mb-2">5. Pinion Gear</h3>
+       <p class="text-slate-300 text-sm leading-relaxed">Roda gigi kecil yang terpasang pada poros motor starter. Saat motor berputar, pinion gear meshing (bergigi) dengan ring gear pada flywheel untuk memutar mesin.</p>
+       <div class="mt-4 flex flex-wrap gap-2"><span class="px-2 py-1 bg-cyan-900/50 text-cyan-300 text-xs rounded">Pinion</span> <span class="px-2 py-1 bg-cyan-900/50 text-cyan-300 text-xs rounded">Ring Gear</span> <span class="px-2 py-1 bg-cyan-900/50 text-cyan-300 text-xs rounded">Meshing</span>
+       </div>
+      </div><!-- Flywheel Ring Gear -->
+      <div class="component-card bg-gradient-to-br from-slate-800 to-slate-700 rounded-2xl p-6 border border-slate-600 hover:border-orange-500">
+       <div class="w-16 h-16 bg-orange-600 rounded-xl flex items-center justify-center mb-4">
+        <svg viewbox="0 0 64 64" class="w-10 h-10"><circle cx="32" cy="32" r="20" fill="none" stroke="white" stroke-width="2" /> <line x1="32" y1="12" x2="32" y2="4" stroke="white" stroke-width="1.5" /> <line x1="52" y1="32" x2="60" y2="32" stroke="white" stroke-width="1.5" /> <line x1="32" y1="52" x2="32" y2="60" stroke="white" stroke-width="1.5" /> <line x1="12" y1="32" x2="4" y2="32" stroke="white" stroke-width="1.5" />
+        </svg>
+       </div>
+       <h3 class="text-xl font-bold text-orange-400 mb-2">6. Flywheel Ring Gear</h3>
+       <p class="text-slate-300 text-sm leading-relaxed">Roda gigi besar yang dipasang mengelilingi flywheel mesin. Diputar oleh pinion gear starter untuk memulai proses pembakaran dan putaran mesin. Rasio gear mencapai 1:15.</p>
+       <div class="mt-4 flex flex-wrap gap-2"><span class="px-2 py-1 bg-orange-900/50 text-orange-300 text-xs rounded">Ring Gear</span> <span class="px-2 py-1 bg-orange-900/50 text-orange-300 text-xs rounded">1:15 Ratio</span> <span class="px-2 py-1 bg-orange-900/50 text-orange-300 text-xs rounded">Torque</span>
+       </div>
+      </div>
+     </div>
+    </section><!-- System Explanation -->
+    <section id="sistem" class="section-fade">
+     <h2 class="text-2xl md:text-3xl font-bold mb-6 flex items-center gap-3"><span class="w-10 h-10 bg-cyan-500 rounded-lg flex items-center justify-center">⚙️</span> Cara Kerja Sistem Starter</h2>
+     <div class="bg-gradient-to-br from-slate-800 to-slate-700 rounded-2xl p-6 border border-slate-600"><!-- Workflow Diagram -->
+      <div class="mb-8">
+       <h3 class="text-xl font-bold text-cyan-400 mb-4">📊 Alur Kerja Sistem Starter</h3>
+       <div class="flex flex-wrap justify-center items-center gap-2 md:gap-3 text-center">
+        <div class="bg-yellow-900/50 px-3 py-2 md:px-4 md:py-3 rounded-xl border border-yellow-700">
+         <div class="text-xl md:text-2xl mb-1">
+          🔋
+         </div>
+         <div class="text-xs md:text-sm font-bold text-yellow-400">
+          Baterai ON
+         </div>
+        </div>
+        <div class="text-xl md:text-2xl text-slate-500">
+         →
+        </div>
+        <div class="bg-purple-900/50 px-3 py-2 md:px-4 md:py-3 rounded-xl border border-purple-700">
+         <div class="text-xl md:text-2xl mb-1">
+          🔑
+         </div>
+         <div class="text-xs md:text-sm font-bold text-purple-400">
+          Kunci START
+         </div>
+        </div>
+        <div class="text-xl md:text-2xl text-slate-500">
+         →
+        </div>
+        <div class="bg-red-900/50 px-3 py-2 md:px-4 md:py-3 rounded-xl border border-red-700">
+         <div class="text-xl md:text-2xl mb-1">
+          ⚡
+         </div>
+         <div class="text-xs md:text-sm font-bold text-red-400">
+          Solenoid Aktif
+         </div>
+        </div>
+        <div class="text-xl md:text-2xl text-slate-500">
+         →
+        </div>
+        <div class="bg-green-900/50 px-3 py-2 md:px-4 md:py-3 rounded-xl border border-green-700">
+         <div class="text-xl md:text-2xl mb-1">
+          🔄
+         </div>
+         <div class="text-xs md:text-sm font-bold text-green-400">
+          Motor Putar
+         </div>
+        </div>
+        <div class="text-xl md:text-2xl text-slate-500">
+         →
+        </div>
+        <div class="bg-orange-900/50 px-3 py-2 md:px-4 md:py-3 rounded-xl border border-orange-700">
+         <div class="text-xl md:text-2xl mb-1">
+          ⚙️
+         </div>
+         <div class="text-xs md:text-sm font-bold text-orange-400">
+          Mesin Hidup
+         </div>
+        </div>
+       </div>
+      </div><!-- Detailed Steps -->
+      <div class="space-y-4">
+       <h3 class="text-xl font-bold text-cyan-400 mb-4">📝 Penjelasan Detail Tahapan</h3>
+       <div class="flex gap-4 p-4 bg-slate-900/50 rounded-xl">
+        <div class="w-10 h-10 bg-yellow-600 rounded-full flex items-center justify-center flex-shrink-0 font-bold text-sm">
+         1
+        </div>
+        <div>
+         <h4 class="font-bold text-yellow-400">Persiapan (Baterai Siap)</h4>
+         <p class="text-slate-300 text-sm">Baterai dalam kondisi penuh berenergi dan terhubung dengan sistem starter. Tegangan mencapai 12V atau 24V.</p>
+        </div>
+       </div>
+       <div class="flex gap-4 p-4 bg-slate-900/50 rounded-xl">
+        <div class="w-10 h-10 bg-purple-600 rounded-full flex items-center justify-center flex-shrink-0 font-bold text-sm">
+         2
+        </div>
+        <div>
+         <h4 class="font-bold text-purple-400">Aktivasi Kunci Kontak</h4>
+         <p class="text-slate-300 text-sm">Pengemudi memutar kunci ke posisi <strong>START</strong>. Kunci kontak menghubungkan arus dari baterai menuju solenoid switch.</p>
+        </div>
+       </div>
+       <div class="flex gap-4 p-4 bg-slate-900/50 rounded-xl">
+        <div class="w-10 h-10 bg-red-600 rounded-full flex items-center justify-center flex-shrink-0 font-bold text-sm">
+         3
+        </div>
+        <div>
+         <h4 class="font-bold text-red-400">Solenoid Mengaktifkan</h4>
+         <p class="text-slate-300 text-sm">Arus mengalir ke <strong>coil solenoid</strong> yang menghasilkan medan magnet. Magnet ini menarik plunger/shuttle yang bergerak maju untuk 2 tujuan:</p>
+         <ul class="text-slate-300 text-sm mt-2 space-y-1 ml-4">
+          <li>✓ Menutup kontaknya agar arus besar mengalir ke motor starter</li>
+          <li>✓ Mendorong pinion gear agar bergerak maju dan berengsel dengan ring gear</li>
+         </ul>
+        </div>
+       </div>
+       <div class="flex gap-4 p-4 bg-slate-900/50 rounded-xl">
+        <div class="w-10 h-10 bg-green-600 rounded-full flex items-center justify-center flex-shrink-0 font-bold text-sm">
+         4
+        </div>
+        <div>
+         <h4 class="font-bold text-green-400">Motor Starter Berputar</h4>
+         <p class="text-slate-300 text-sm">Arus besar (100-200A) mengalir ke armatur motor starter. Armatur berputar dengan kecepatan tinggi (3000-5000 RPM) dan menggerakkan <strong>pinion gear</strong>.</p>
+        </div>
+       </div>
+       <div class="flex gap-4 p-4 bg-slate-900/50 rounded-xl">
+        <div class="w-10 h-10 bg-orange-600 rounded-full flex items-center justify-center flex-shrink-0 font-bold text-sm">
+         5
+        </div>
+        <div>
+         <h4 class="font-bold text-orange-400">Meshing dan Rotasi Mesin</h4>
+         <p class="text-slate-300 text-sm">Pinion gear (kecil) berengsel dengan ring gear (besar) pada flywheel dengan rasio 1:15. Ini berarti:</p>
+         <ul class="text-slate-300 text-sm mt-2 space-y-1 ml-4">
+          <li>✓ Torsi meningkat 15x lipat</li>
+          <li>✓ RPM mesin menurun 15x lipat</li>
+          <li>✓ Cukup kuat untuk memulai mesin (starter torque: 1500+ Nm)</li>
+         </ul>
+        </div>
+       </div>
+       <div class="flex gap-4 p-4 bg-slate-900/50 rounded-xl">
+        <div class="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center flex-shrink-0 font-bold text-sm">
+         6
+        </div>
+        <div>
+         <h4 class="font-bold text-blue-400">Mesin Hidup dan Disengkeling</h4>
+         <p class="text-slate-300 text-sm">Setelah mesin hidup dan RPM mesin melampaui RPM motor starter (~150-200 RPM), mesin mulai mendorong balik. Overrunning clutch pada starter melindungi motor dari kerusakan dengan otomatis disengkeling (memutus koneksi).</p>
+        </div>
+       </div>
+       <div class="flex gap-4 p-4 bg-slate-900/50 rounded-xl">
+        <div class="w-10 h-10 bg-slate-600 rounded-full flex items-center justify-center flex-shrink-0 font-bold text-sm">
+         7
+        </div>
+        <div>
+         <h4 class="font-bold text-slate-300">Penghentian Starter</h4>
+         <p class="text-slate-300 text-sm">Pengemudi melepas kunci dari posisi START ke posisi ON. Arus ke solenoid terputus, plunger kembali ke posisi semula, dan pinion gear tertarik mundur. Starter berhenti beroperasi.</p>
+        </div>
+       </div>
+      </div><!-- Important Info Box -->
+      <div class="mt-6 p-4 bg-red-900/30 rounded-xl border border-red-700">
+       <h4 class="font-bold text-red-400 mb-2">⚠️ Informasi Penting</h4>
+       <ul class="text-sm text-slate-300 space-y-2">
+        <li>• Jangan menyalakan starter lebih dari 10 detik berturut-turut, istirahat minimal 30 detik</li>
+        <li>• RPM mesin normal untuk startup: <strong>100-500 RPM</strong></li>
+        <li>• Arus starter: <strong>100-200 Ampere</strong></li>
+        <li>• Torsi starter: <strong>1500+ Nm</strong></li>
+        <li>• Overrunning clutch melindungi motor dari kerusakan akibat backdriving</li>
+       </ul>
+      </div>
+     </div>
+    </section><!-- Electrical Circuit Section -->
+    <section id="rangkaian" class="section-fade">
+     <h2 class="text-2xl md:text-3xl font-bold mb-6 flex items-center gap-3"><span class="w-10 h-10 bg-indigo-500 rounded-lg flex items-center justify-center">🔌</span> Rangkaian Kelistrikan Sistem Starter</h2>
+     <div class="bg-gradient-to-br from-slate-800 to-slate-700 rounded-2xl p-6 border border-slate-600">
+      <svg viewbox="0 0 700 400" class="w-full h-auto mb-4"><!-- Background --> <rect width="700" height="400" fill="#1e293b" rx="10" /> <!-- Battery --> <g id="battery-circuit">
+        <rect x="40" y="80" width="60" height="100" fill="#374151" stroke="#fbbf24" stroke-width="2" rx="4" />
+        <rect x="55" y="70" width="30" height="15" fill="#fbbf24" rx="2" />
+        <text x="70" y="130" text-anchor="middle" fill="#fbbf24" font-weight="bold" font-size="10">
+         12V
+        </text>
+        <text x="45" y="100" fill="#ef4444" font-weight="bold" font-size="12">
+         +
+        </text>
+        <text x="85" y="100" fill="#3b82f6" font-weight="bold" font-size="12">
+         -
+        </text>
+       </g> <!-- Fuse --> <g id="fuse">
+        <rect x="140" y="85" width="35" height="25" fill="#374151" stroke="#10b981" stroke-width="2" rx="3" />
+        <line x1="148" y1="97" x2="168" y2="97" stroke="#10b981" stroke-width="2" />
+        <text x="157" y="125" text-anchor="middle" fill="#10b981" font-size="8" font-weight="bold">
+         FUSE
+        </text>
+        <text x="157" y="135" text-anchor="middle" fill="#10b981" font-size="7">
+         100A
+        </text>
+       </g> <!-- Ignition Switch --> <g id="ignition-circuit">
+        <circle cx="240" cy="97" r="18" fill="#374151" stroke="#8b5cf6" stroke-width="2" />
+        <line x1="240" y1="82" x2="240" y2="97" stroke="#8b5cf6" stroke-width="2" />
+        <circle cx="240" cy="97" r="4" fill="#8b5cf6" />
+        <text x="240" y="140" text-anchor="middle" fill="#8b5cf6" font-size="8" font-weight="bold">
+         KUNCI
+        </text>
+        <text x="240" y="150" text-anchor="middle" fill="#8b5cf6" font-size="7">
+         KONTAK
+        </text>
+       </g> <!-- Solenoid Coil --> <g id="solenoid-coil">
+        <g class="electrical-pulse">
+         <rect x="320" y="75" width="55" height="50" fill="#374151" stroke="#ef4444" stroke-width="2" rx="4" />
+         <circle cx="335" cy="95" r="6" fill="#1f2937" stroke="#ef4444" stroke-width="1" />
+         <circle cx="355" cy="95" r="6" fill="#1f2937" stroke="#ef4444" stroke-width="1" />
+         <line x1="335" y1="101" x2="335" y2="110" stroke="#ef4444" stroke-width="1.5" />
+         <line x1="355" y1="101" x2="355" y2="110" stroke="#ef4444" stroke-width="1.5" />
+        </g>
+        <text x="347" y="150" text-anchor="middle" fill="#ef4444" font-size="8" font-weight="bold">
+         SOLENOID
+        </text>
+        <text x="347" y="160" text-anchor="middle" fill="#ef4444" font-size="7">
+         COIL
+        </text>
+       </g> <!-- Main Contact --> <g id="main-contact" class="electrical-pulse">
+        <rect x="480" y="75" width="50" height="50" fill="#374151" stroke="#06b6d4" stroke-width="2" rx="3" />
+        <circle cx="495" cy="92" r="5" fill="#374151" stroke="#06b6d4" stroke-width="1" />
+        <circle cx="515" cy="92" r="5" fill="#374151" stroke="#06b6d4" stroke-width="1" />
+        <line x1="495" y1="97" x2="495" y2="107" stroke="#06b6d4" stroke-width="1.5" />
+        <line x1="515" y1="97" x2="515" y2="107" stroke="#06b6d4" stroke-width="1.5" />
+       </g> <!-- Starter Motor --> <g id="starter-motor-circuit">
+        <circle cx="600" cy="100" r="25" fill="#374151" stroke="#10b981" stroke-width="2" />
+        <g class="motor-rotate" style="transform-origin: 600px 100px;">
+         <line x1="600" y1="75" x2="600" y2="60" stroke="#10b981" stroke-width="2" />
+         <line x1="625" y1="100" x2="640" y2="100" stroke="#10b981" stroke-width="2" />
+         <line x1="600" y1="125" x2="600" y2="140" stroke="#10b981" stroke-width="2" />
+        </g>
+        <circle cx="600" cy="100" r="4" fill="#10b981" />
+        <text x="600" y="165" text-anchor="middle" fill="#10b981" font-size="9" font-weight="bold">
+         MOTOR
+        </text>
+        <text x="600" y="175" text-anchor="middle" fill="#10b981" font-size="7">
+         STARTER
+        </text>
+       </g> <!-- Hold-In & Pull-In Coils Info --> <g id="coil-info">
+        <text x="20" y="220" fill="#f59e0b" font-size="9" font-weight="bold">
+         Solenoid memiliki 2 coil:
+        </text>
+        <text x="20" y="235" fill="#d1d5db" font-size="8">
+         1. Pull-In Coil → Menarik plunger untuk engagement
+        </text>
+        <text x="20" y="247" fill="#d1d5db" font-size="8">
+         2. Hold-In Coil → Mempertahankan plunger tetap tertarik
+        </text>
+       </g> <!-- Wiring (Positive) --> <g stroke="#ef4444" stroke-width="2.5" fill="none">
+        <path d="M100 100 L140 100" />
+        <path d="M175 100 L240 100" />
+        <path d="M258 97 L320 97" />
+        <path d="M375 97 L480 97" />
+        <path d="M530 97 L575 100" />
+       </g> <!-- Current Flow Animation (Positive) --> <g stroke="#fbbf24" stroke-width="2" fill="none" class="current-flow">
+        <path d="M100 100 L140 100 L175 100 L240 100 L258 97 L320 97 L375 97 L480 97 L530 97 L575 100" />
+       </g> <!-- Wiring (Ground) --> <g stroke="#3b82f6" stroke-width="2.5" fill="none">
+        <path d="M40 180 L40 300 L600 300 L600 200" />
+       </g> <!-- Ground Return --> <g stroke="#3b82f6" stroke-width="2.5" fill="none">
+        <path d="M100 180 L100 250 L40 250" />
+        <path d="M240 115 L240 250 L40 250" />
+        <path d="M347 160 L347 250 L40 250" />
+        <path d="M505 125 L505 250 L40 250" />
+       </g> <!-- Ground Symbols --> <g fill="#3b82f6" stroke="#3b82f6" stroke-width="1"><!-- Ground at battery -->
+        <line x1="30" y1="310" x2="50" y2="310" stroke-width="2" />
+        <line x1="35" y1="315" x2="45" y2="315" stroke-width="1.5" />
+        <line x1="38" y1="320" x2="42" y2="320" stroke-width="1" />
+        <line x1="20" y1="300" x2="20" y2="310" stroke-width="2" />
+       </g> <!-- Positive & Negative Labels --> <g fill="#ef4444" font-size="10" font-weight="bold">
+        <text x="110" y="60">
+         + POSITIF
+        </text>
+       </g> <g fill="#3b82f6" font-size="10" font-weight="bold">
+        <text x="90" y="335">
+         - GROUND
+        </text>
+       </g> <!-- Circuit Path Description --> <g fill="#f59e0b" font-size="9">
+        <text x="20" y="360">
+         Alur Rangkaian:
+        </text>
+        <text x="20" y="375" fill="#d1d5db" font-size="8">
+         Baterai (+) → Fuse → Kunci Kontak → Solenoid → Motor Starter → Ground (-)
+        </text>
+        <text x="20" y="388" fill="#d1d5db" font-size="8">
+         Arus pada solenoid &lt; 50A | Arus pada motor &gt; 150A (dihubung-putus oleh solenoid)
+        </text>
+       </g>
+      </svg>
+      <div class="p-4 bg-indigo-900/30 rounded-xl border border-indigo-700">
+       <h4 class="font-bold text-indigo-400 mb-2">📖 Penjelasan Rangkaian:</h4>
+       <ol class="text-sm text-slate-300 space-y-2 list-decimal list-inside">
+        <li>Arus dari <strong>baterai (+)</strong> mengalir melalui <strong>fuse 100A</strong> sebagai pengaman</li>
+        <li>Saat kunci kontak diputar ke START, arus mengalir ke <strong>solenoid coil</strong></li>
+        <li>Solenoid mengandung 2 coil: <strong>Pull-In (menarik)</strong> dan <strong>Hold-In (mempertahankan)</strong></li>
+        <li>Magnetnya menarik plunger untuk menutup <strong>main contact</strong></li>
+        <li>Kontak tertutup memungkinkan <strong>arus besar (150-200A)</strong> mengalir langsung ke motor starter</li>
+        <li>Motor starter berputar dengan torsi tinggi untuk memutar mesin</li>
+        <li>Semua perangkat terhubung ke <strong>ground (-) melalui chasis</strong> untuk melengkapi sirkuit</li>
+       </ol>
+      </div>
+     </div>
+    </section><!-- Video Section -->
+    <section id="video" class="section-fade">
+     <h2 class="text-2xl md:text-3xl font-bold mb-6 flex items-center gap-3"><span class="w-10 h-10 bg-red-500 rounded-lg flex items-center justify-center">📺</span> Video Pembelajaran</h2>
+     <div class="bg-gradient-to-br from-slate-800 to-slate-700 rounded-2xl p-6 border border-slate-600">
+      <div class="aspect-video rounded-xl overflow-hidden bg-black mb-4"><iframe class="w-full h-full" src="https://www.youtube.com/embed/kFsl5r34lCI" title="Sistem Starter" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen> </iframe>
+      </div>
+      <div class="flex items-center gap-3">
+       <div class="w-12 h-12 bg-red-600 rounded-full flex items-center justify-center flex-shrink-0">
+        <svg class="w-6 h-6" fill="white" viewbox="0 0 24 24"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z" />
+        </svg>
+       </div>
+       <div>
+        <h3 class="font-bold text-white">Cara Kerja Sistem Starter Mobil Lengkap</h3>
+        <p class="text-sm text-slate-400">Video penjelasan detail tentang sistem starter dan komponen-komponennya</p>
+       </div>
+      </div>
+     </div>
+    </section><!-- Quiz Section -->
+    <section id="quiz" class="section-fade">
+     <h2 class="text-2xl md:text-3xl font-bold mb-6 flex items-center gap-3"><span class="w-10 h-10 bg-emerald-500 rounded-lg flex items-center justify-center">📝</span> Quiz Pilihan Ganda</h2>
+     <div id="quiz-container" class="space-y-6"><!-- Question 1 -->
+      <div class="quiz-question bg-gradient-to-br from-slate-800 to-slate-700 rounded-2xl p-6 border border-slate-600" data-question="1" data-answer="B">
+       <div class="flex items-start gap-3 mb-4"><span class="w-8 h-8 bg-emerald-600 rounded-full flex items-center justify-center font-bold text-sm flex-shrink-0">1</span>
+        <p class="font-semibold text-lg">Apa fungsi utama sistem starter pada kendaraan?</p>
+       </div>
+       <div class="space-y-3 ml-11"><button class="quiz-option w-full text-left p-4 bg-slate-900/50 hover:bg-slate-700 rounded-xl border border-slate-600 transition-all" data-option="A"> <span class="font-bold text-emerald-400 mr-2">A.</span> Mengatur kecepatan putaran mesin </button> <button class="quiz-option w-full text-left p-4 bg-slate-900/50 hover:bg-slate-700 rounded-xl border border-slate-600 transition-all" data-option="B"> <span class="font-bold text-emerald-400 mr-2">B.</span> Memutar mesin untuk memulai proses pembakaran </button> <button class="quiz-option w-full text-left p-4 bg-slate-900/50 hover:bg-slate-700 rounded-xl border border-slate-600 transition-all" data-option="C"> <span class="font-bold text-emerald-400 mr-2">C.</span> Mengisi daya baterai selama mesin berjalan </button> <button class="quiz-option w-full text-left p-4 bg-slate-900/50 hover:bg-slate-700 rounded-xl border border-slate-600 transition-all" data-option="D"> <span class="font-bold text-emerald-400 mr-2">D.</span> Menjalankan sistem pendingin mesin </button>
+       </div>
+       <div class="quiz-feedback ml-11 mt-4 hidden"></div>
+      </div><!-- Question 2 -->
+      <div class="quiz-question bg-gradient-to-br from-slate-800 to-slate-700 rounded-2xl p-6 border border-slate-600" data-question="2" data-answer="C">
+       <div class="flex items-start gap-3 mb-4"><span class="w-8 h-8 bg-emerald-600 rounded-full flex items-center justify-center font-bold text-sm flex-shrink-0">2</span>
+        <p class="font-semibold text-lg">Berapa arus yang mengalir ke motor starter saat aktif?</p>
+       </div>
+       <div class="space-y-3 ml-11"><button class="quiz-option w-full text-left p-4 bg-slate-900/50 hover:bg-slate-700 rounded-xl border border-slate-600 transition-all" data-option="A"> <span class="font-bold text-emerald-400 mr-2">A.</span> 10-20 Ampere </button> <button class="quiz-option w-full text-left p-4 bg-slate-900/50 hover:bg-slate-700 rounded-xl border border-slate-600 transition-all" data-option="B"> <span class="font-bold text-emerald-400 mr-2">B.</span> 50-100 Ampere </button> <button class="quiz-option w-full text-left p-4 bg-slate-900/50 hover:bg-slate-700 rounded-xl border border-slate-600 transition-all" data-option="C"> <span class="font-bold text-emerald-400 mr-2">C.</span> 100-200 Ampere </button> <button class="quiz-option w-full text-left p-4 bg-slate-900/50 hover:bg-slate-700 rounded-xl border border-slate-600 transition-all" data-option="D"> <span class="font-bold text-emerald-400 mr-2">D.</span> 200-300 Ampere </button>
+       </div>
+       <div class="quiz-feedback ml-11 mt-4 hidden"></div>
+      </div><!-- Question 3 -->
+      <div class="quiz-question bg-gradient-to-br from-slate-800 to-slate-700 rounded-2xl p-6 border border-slate-600" data-question="3" data-answer="A">
+       <div class="flex items-start gap-3 mb-4"><span class="w-8 h-8 bg-emerald-600 rounded-full flex items-center justify-center font-bold text-sm flex-shrink-0">3</span>
+        <p class="font-semibold text-lg">Apa fungsi dari solenoid switch dalam sistem starter?</p>
+       </div>
+       <div class="space-y-3 ml-11"><button class="quiz-option w-full text-left p-4 bg-slate-900/50 hover:bg-slate-700 rounded-xl border border-slate-600 transition-all" data-option="A"> <span class="font-bold text-emerald-400 mr-2">A.</span> Mengontrol aliran arus ke motor dan menggerakkan pinion gear </button> <button class="quiz-option w-full text-left p-4 bg-slate-900/50 hover:bg-slate-700 rounded-xl border border-slate-600 transition-all" data-option="B"> <span class="font-bold text-emerald-400 mr-2">B.</span> Mengatur tegangan dari baterai ke sistem </button> <button class="quiz-option w-full text-left p-4 bg-slate-900/50 hover:bg-slate-700 rounded-xl border border-slate-600 transition-all" data-option="C"> <span class="font-bold text-emerald-400 mr-2">C.</span> Melindungi motor starter dari arus berlebihan </button> <button class="quiz-option w-full text-left p-4 bg-slate-900/50 hover:bg-slate-700 rounded-xl border border-slate-600 transition-all" data-option="D"> <span class="font-bold text-emerald-400 mr-2">D.</span> Menghentikan motor starter secara otomatis </button>
+       </div>
+       <div class="quiz-feedback ml-11 mt-4 hidden"></div>
+      </div><!-- Question 4 -->
+      <div class="quiz-question bg-gradient-to-br from-slate-800 to-slate-700 rounded-2xl p-6 border border-slate-600" data-question="4" data-answer="D">
+       <div class="flex items-start gap-3 mb-4"><span class="w-8 h-8 bg-emerald-600 rounded-full flex items-center justify-center font-bold text-sm flex-shrink-0">4</span>
+        <p class="font-semibold text-lg">Berapa rasio gigi antara pinion gear dan ring gear pada flywheel?</p>
+       </div>
+       <div class="space-y-3 ml-11"><button class="quiz-option w-full text-left p-4 bg-slate-900/50 hover:bg-slate-700 rounded-xl border border-slate-600 transition-all" data-option="A"> <span class="font-bold text-emerald-400 mr-2">A.</span> 1:5 </button> <button class="quiz-option w-full text-left p-4 bg-slate-900/50 hover:bg-slate-700 rounded-xl border border-slate-600 transition-all" data-option="B"> <span class="font-bold text-emerald-400 mr-2">B.</span> 1:10 </button> <button class="quiz-option w-full text-left p-4 bg-slate-900/50 hover:bg-slate-700 rounded-xl border border-slate-600 transition-all" data-option="C"> <span class="font-bold text-emerald-400 mr-2">C.</span> 1:12 </button> <button class="quiz-option w-full text-left p-4 bg-slate-900/50 hover:bg-slate-700 rounded-xl border border-slate-600 transition-all" data-option="D"> <span class="font-bold text-emerald-400 mr-2">D.</span> 1:15 </button>
+       </div>
+       <div class="quiz-feedback ml-11 mt-4 hidden"></div>
+      </div><!-- Question 5 -->
+      <div class="quiz-question bg-gradient-to-br from-slate-800 to-slate-700 rounded-2xl p-6 border border-slate-600" data-question="5" data-answer="B">
+       <div class="flex items-start gap-3 mb-4"><span class="w-8 h-8 bg-emerald-600 rounded-full flex items-center justify-center font-bold text-sm flex-shrink-0">5</span>
+        <p class="font-semibold text-lg">Apa fungsi dari overrunning clutch dalam motor starter?</p>
+       </div>
+       <div class="space-y-3 ml-11"><button class="quiz-option w-full text-left p-4 bg-slate-900/50 hover:bg-slate-700 rounded-xl border border-slate-600 transition-all" data-option="A"> <span class="font-bold text-emerald-400 mr-2">A.</span> Meningkatkan torsi motor starter </button> <button class="quiz-option w-full text-left p-4 bg-slate-900/50 hover:bg-slate-700 rounded-xl border border-slate-600 transition-all" data-option="B"> <span class="font-bold text-emerald-400 mr-2">B.</span> Melindungi motor dari kerusakan saat mesin hidup dengan RPM tinggi </button> <button class="quiz-option w-full text-left p-4 bg-slate-900/50 hover:bg-slate-700 rounded-xl border border-slate-600 transition-all" data-option="C"> <span class="font-bold text-emerald-400 mr-2">C.</span> Mengatur jarak antara pinion dan ring gear </button> <button class="quiz-option w-full text-left p-4 bg-slate-900/50 hover:bg-slate-700 rounded-xl border border-slate-600 transition-all" data-option="D"> <span class="font-bold text-emerald-400 mr-2">D.</span> Menyerap panas yang dihasilkan saat starting </button>
+       </div>
+       <div class="quiz-feedback ml-11 mt-4 hidden"></div>
+      </div>
+     </div><!-- Score Display -->
+     <div id="score-container" class="mt-8 bg-gradient-to-r from-emerald-600 to-cyan-600 rounded-2xl p-6 text-center hidden">
+      <h3 class="text-2xl font-bold mb-2">🎉 Hasil Quiz</h3>
+      <p class="text-4xl font-extrabold mb-2" id="score-text">0/5</p>
+      <p class="text-lg" id="score-message">Terus belajar!</p><button id="reset-quiz" class="mt-4 px-6 py-3 bg-white text-emerald-600 font-bold rounded-xl hover:bg-slate-100 transition-colors"> 🔄 Ulangi Quiz </button>
+     </div>
+    </section>
+   </main><!-- Footer -->
+   <footer class="bg-slate-900 border-t border-slate-800 py-8 px-4 mt-12">
+    <div class="max-w-6xl mx-auto text-center">
+     <p class="text-slate-400 text-sm">📚 Materi Pembelajaran Sistem Starter Otomotif</p>
+     <p class="text-slate-500 text-xs mt-2">Dibuat untuk tujuan edukasi otomotif dan pemahaman sistem kendaraan</p>
+    </div>
+   </footer>
+  </div>
+  <script>
+    // Default configuration
+    const defaultConfig = {
+      main_title: 'Sistem Starter',
+      subtitle: 'Pada Kendaraan'
+    };
+
+    // Quiz functionality
+    let answeredQuestions = new Set();
+    let score = 0;
+
+    function initQuiz() {
+      const quizOptions = document.querySelectorAll('.quiz-option');
+      
+      quizOptions.forEach(option => {
+        option.addEventListener('click', function() {
+          const questionContainer = this.closest('.quiz-question');
+          const questionNum = questionContainer.dataset.question;
+          const correctAnswer = questionContainer.dataset.answer;
+          const selectedAnswer = this.dataset.option;
+          const feedbackDiv = questionContainer.querySelector('.quiz-feedback');
+          
+          // Check if already answered
+          if (answeredQuestions.has(questionNum)) {
+            return;
+          }
+          
+          // Mark as answered
+          answeredQuestions.add(questionNum);
+          
+          // Disable all options for this question
+          const allOptions = questionContainer.querySelectorAll('.quiz-option');
+          allOptions.forEach(opt => {
+            opt.style.pointerEvents = 'none';
+            
+            if (opt.dataset.option === correctAnswer) {
+              opt.classList.remove('bg-slate-900/50', 'border-slate-600');
+              opt.classList.add('bg-green-900/50', 'border-green-500');
+            } else if (opt === this && selectedAnswer !== correctAnswer) {
+              opt.classList.remove('bg-slate-900/50', 'border-slate-600');
+              opt.classList.add('bg-red-900/50', 'border-red-500');
+            }
+          });
+          
+          // Show feedback
+          feedbackDiv.classList.remove('hidden');
+          if (selectedAnswer === correctAnswer) {
+            score++;
+            feedbackDiv.innerHTML = '<div class="p-3 bg-green-900/50 border border-green-500 rounded-lg text-green-400 font-semibold">✅ Benar! Jawaban yang tepat.</div>';
+          } else {
+            feedbackDiv.innerHTML = `<div class="p-3 bg-red-900/50 border border-red-500 rounded-lg text-red-400 font-semibold">❌ Salah. Jawaban yang benar adalah <strong>${correctAnswer}</strong>.</div>`;
+          }
+          
+          // Check if all questions answered
+          if (answeredQuestions.size === 5) {
+            showScore();
+          }
+        });
+      });
+      
+      // Reset button
+      document.getElementById('reset-quiz').addEventListener('click', resetQuiz);
+    }
+
+    function showScore() {
+      const scoreContainer = document.getElementById('score-container');
+      const scoreText = document.getElementById('score-text');
+      const scoreMessage = document.getElementById('score-message');
+      
+      scoreText.textContent = `${score}/5`;
+      
+      if (score === 5) {
+        scoreMessage.textContent = '🏆 Sempurna! Anda menguasai sistem starter dengan sangat baik!';
+      } else if (score >= 4) {
+        scoreMessage.textContent = '👏 Bagus sekali! Pemahaman Anda sangat baik tentang sistem starter!';
+      } else if (score >= 3) {
+        scoreMessage.textContent = '👍 Cukup baik! Terus tingkatkan pemahaman sistem starter!';
+      } else if (score >= 2) {
+        scoreMessage.textContent = '📖 Perlu belajar lebih lanjut tentang sistem starter!';
+      } else {
+        scoreMessage.textContent = '💪 Jangan menyerah! Pelajari kembali materi sistem starter!';
+      }
+      
+      scoreContainer.classList.remove('hidden');
+      scoreContainer.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function resetQuiz() {
+      answeredQuestions.clear();
+      score = 0;
+      
+      document.querySelectorAll('.quiz-question').forEach(question => {
+        const options = question.querySelectorAll('.quiz-option');
+        options.forEach(opt => {
+          opt.style.pointerEvents = 'auto';
+          opt.classList.remove('bg-green-900/50', 'border-green-500', 'bg-red-900/50', 'border-red-500');
+          opt.classList.add('bg-slate-900/50', 'border-slate-600');
+        });
+        
+        const feedback = question.querySelector('.quiz-feedback');
+        feedback.classList.add('hidden');
+        feedback.innerHTML = '';
+      });
+      
+      document.getElementById('score-container').classList.add('hidden');
+      document.getElementById('quiz').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Element SDK integration
+    async function onConfigChange(config) {
+      const mainTitle = document.getElementById('main-title');
+      const subtitle = document.getElementById('subtitle');
+      
+      if (mainTitle) {
+        mainTitle.textContent = '🚀 ' + (config.main_title || defaultConfig.main_title);
+      }
+      if (subtitle) {
+        subtitle.textContent = config.subtitle || defaultConfig.subtitle;
+      }
+    }
+
+    function mapToCapabilities(config) {
+      return {
+        recolorables: [],
+        borderables: [],
+        fontEditable: undefined,
+        fontSizeable: undefined
+      };
+    }
+
+    function mapToEditPanelValues(config) {
+      return new Map([
+        ['main_title', config.main_title || defaultConfig.main_title],
+        ['subtitle', config.subtitle || defaultConfig.subtitle]
+      ]);
+    }
+
+    // Initialize
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+    }
+    
+    initQuiz();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9bb722479546b590',t:'MTc2Nzk5NTI1NS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
